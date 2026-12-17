@@ -3,44 +3,180 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NovelTea — Classic Novels, Drama Included</title>
-  <meta name="description" content="The world's greatest novels, retold in a way you can't stop listening to. Our narrators bring every scandal, romance, and unforgettable twist to life, turning the books you've always meant to read into stories you can't wait to hear.">
-  <meta name="theme-color" content="#FCF8F0">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="shared.css?v=3">
+  <title>Brief Me: Book Summaries (formerly NovelTea)</title>
+  <meta name="description" content="NovelTea is now Brief Me. Big ideas, explained with best friend energy. Key ideas from bestsellers in ~15 minutes.">
+  <meta name="theme-color" content="#68002C">
+  <link rel="canonical" href="https://thenoveltea.com/">
+  <link rel="icon" type="image/png" href="assets/briefme-favicon.png">
+  <link rel="apple-touch-icon" href="assets/briefme-touch-icon.png">
+  <link rel="stylesheet" href="briefme.css?v=1">
+  <style>
+    .hero { background: var(--wine); color: var(--cream); }
+    .hero .top-nav .wordmark { color: var(--cream); }
+    .hero .top-nav nav a { color: rgba(255, 248, 213, 0.78); }
+    .hero .top-nav nav a:hover, .hero .top-nav nav a[aria-current="page"] { color: var(--cream); }
+    .hero .btn-ghost { color: var(--cream); border-color: rgba(255, 248, 213, 0.35); }
+    .hero .btn-ghost:hover { color: var(--tea); border-color: var(--tea); }
+    .hero-body { max-width: 860px; margin: 0 auto; padding: 72px 24px 112px; text-align: center; }
+    .hero-icon { width: 104px; height: 104px; border-radius: 24px; margin: 0 auto 28px; box-shadow: 0 0 0 1px rgba(255, 248, 213, 0.25), 0 18px 48px rgba(0, 0, 0, 0.3); }
+    .hero .renamed { margin-bottom: 30px; }
+    .hero h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(38px, 6.4vw, 68px); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 14px; text-wrap: balance; }
+    .hero .tag { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: clamp(25px, 3.6vw, 38px); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 22px; text-wrap: balance; }
+    .hero .tag em { font-style: italic; color: var(--tea); display: inline-block; }
+    .hero .sub { font-size: clamp(19px, 2.4vw, 24px); line-height: 1.4; margin: 0 0 36px; color: rgba(255, 248, 213, 0.9); }
+    .btn-store { background: var(--cream); color: var(--wine); padding: 17px 30px; font-size: 17px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28); }
+    .btn-store:hover { transform: translateY(-1px); }
+    .hero .small { margin: 16px 0 0; font-size: 14px; color: rgba(255, 248, 213, 0.7); }
+
+    .how { max-width: 1040px; margin: 0 auto; padding: 72px 24px 24px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: var(--paper); border: 1px solid var(--line-2); border-radius: 22px; padding: 28px 26px; }
+    .card .num { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 34px; line-height: 1; color: var(--wine); margin-bottom: 14px; }
+    .card h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 23px; letter-spacing: -0.01em; margin: 0 0 8px; }
+    .card p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
+    .topics { max-width: 760px; margin: 0 auto; padding: 48px 24px 0; text-align: center; }
+    .topics p { font-size: 18px; line-height: 1.55; color: var(--ink-soft); margin: 14px 0 22px; }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .chip { background: var(--tea); color: var(--ink); font-weight: 600; font-size: 15px; padding: 9px 18px; border-radius: 999px; }
+    .sec { max-width: 760px; margin: 0 auto; padding: 72px 24px 0; text-align: center; }
+    .sec h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.02em; line-height: 1.1; margin: 12px 0 12px; text-wrap: balance; }
+    .sec > p { font-size: 18px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 24px; }
+    .chip.plain { background: var(--paper); border: 1px solid var(--line-2); }
+    .faq { text-align: left; margin-top: 28px; border-top: 1px solid var(--line-2); }
+    .faq details { border-bottom: 1px solid var(--line-2); padding: 18px 2px; }
+    .faq summary { cursor: pointer; list-style: none; font-weight: 700; font-size: 17px; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; font-family: 'Fraunces', Georgia, serif; font-size: 26px; line-height: 1; color: var(--wine); }
+    .faq details[open] summary::after { content: '–'; }
+    .faq p { margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(--ink-soft); }
+    .faq a { color: var(--wine); font-weight: 600; }
+    .cta { background: var(--wine); color: var(--cream); text-align: center; padding: 72px 24px; margin-top: 80px; }
+    .cta h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(30px, 4.6vw, 46px); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 26px; text-wrap: balance; }
+    .cta h2 em { font-style: italic; color: var(--tea); }
+    .foot { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; text-align: center; color: var(--ink-mute); font-size: 14px; line-height: 1.6; }
+    .foot .links { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin: 0 0 18px; }
+    .foot a { color: var(--wine); font-weight: 600; text-decoration: none; }
+    .foot p { margin: 0 0 10px; }
+    @media (max-width: 720px) {
+      .hero-body { padding: 44px 22px 80px; }
+      .cards { grid-template-columns: 1fr; }
+      .how { padding-top: 48px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="top-nav">
-    <a href="./" class="logo">
-      <div class="mark"><img src="assets/logo.png" alt=""></div>
-      <span class="wordmark">Novel<span class="tea">Tea.</span></span>
-    </a>
-    <nav>
-      <a href="./" aria-current="page">Home</a>
+  <div class="hero">
+    <div class="top-nav">
+      <a href="./" class="logo">
+        <div class="mark"><img src="assets/briefme-icon.png" alt=""></div>
+        <span class="wordmark">Brief Me</span>
+      </a>
+      <nav>
+        <a href="./" aria-current="page">Home</a>
+        <a href="support">Support</a>
+        <a href="privacy">Privacy</a>
+        <a href="terms">Terms</a>
+      </nav>
+      <a href="mailto:support@thenoveltea.com" class="btn btn-ghost contact">Contact Us</a>
+    </div>
+
+    <main class="hero-body">
+      <div><p class="renamed">NovelTea is now Brief Me.</p></div>
+      <h1>Meet Brief Me.</h1>
+      <p class="tag">Big ideas, explained with <em>best friend energy.</em></p>
+      <p class="sub">Key ideas from bestsellers in&nbsp;~15&nbsp;minutes.</p>
+      <a href="https://apps.apple.com/app/id6826037810" class="btn btn-store">Download on the App Store</a>
+    </main>
+  </div>
+
+  <section class="how">
+    <div class="cards">
+      <div class="card">
+        <div class="num">8</div>
+        <h2>Every book, in 8 Key Ideas</h2>
+        <p>About 15 minutes of listening, told like your smartest friend is catching you up.</p>
+      </div>
+      <div class="card">
+        <div class="num">4</div>
+        <h2>Pick the voice you like</h2>
+        <p>Four voices to choose from: Mia, Kristen, Rhiannon or Sarah.</p>
+      </div>
+      <div class="card">
+        <div class="num">1</div>
+        <h2>A plan with Daily Practices</h2>
+        <p>A plan built around who you want to become, about a minute a day, so the ideas actually stick.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">In the library</div>
+    <h2>What do you want to work on?</h2>
+    <p>Summaries of bestselling books on</p>
+    <div class="chips">
+      <span class="chip">Boundaries</span>
+      <span class="chip">Habits</span>
+      <span class="chip">Burnout</span>
+      <span class="chip">Work</span>
+      <span class="chip">Love</span>
+      <span class="chip">Parenting</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">15 minutes, anywhere</div>
+    <h2>Fits into the day you already have</h2>
+    <div class="chips">
+      <span class="chip plain">On a walk</span>
+      <span class="chip plain">In the car</span>
+      <span class="chip plain">Getting ready</span>
+      <span class="chip plain">Before bed</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">How it's made</div>
+    <h2>In our own words, in our own style</h2>
+    <p>Every Brief Me summary is original. Our team takes a book's core ideas and explains them in our own words and our own fun style. We hope you enjoy!</p>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Questions</div>
+    <h2>Good to know</h2>
+    <div class="faq">
+      <details>
+        <summary>What is Brief Me?</summary>
+        <p>Short audio summaries of bestselling books. Every book comes in 8 Key Ideas, about 15 minutes of listening, in the voice you pick.</p>
+      </details>
+      <details>
+        <summary>Is it the actual book?</summary>
+        <p>No. It's our own summary of the book's key ideas, in our own words.</p>
+      </details>
+      <details>
+        <summary>What are Daily Practices?</summary>
+        <p>One small step a day, about a minute, built from the ideas in your plan, so they actually stick.</p>
+      </details>
+      <details>
+        <summary>How does the subscription work?</summary>
+        <p>Brief Me is a subscription through the App Store: a 3-month plan with a 3-day free trial, or a 30-day introductory price. You can cancel anytime in your iPhone's Settings. More on the <a href="support">Support</a> page.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Big ideas, explained with <em>best friend energy.</em></h2>
+    <a href="https://apps.apple.com/app/id6826037810" class="btn btn-store">Download on the App Store</a>
+  </section>
+
+  <footer class="foot">
+    <div class="links">
       <a href="support">Support</a>
       <a href="privacy">Privacy</a>
       <a href="terms">Terms</a>
-    </nav>
-    <a href="mailto:support@thenoveltea.com" class="btn btn-ghost contact">Contact Us</a>
-  </div>
-
-  <main style="max-width:680px;margin:0 auto;padding:72px 24px 120px;text-align:center">
-    <img src="assets/logo.png" alt="NovelTea" style="width:112px;height:112px;border-radius:26px;margin:0 auto 28px;box-shadow:var(--shadow-md)">
-    <div class="eyebrow" style="margin-bottom:16px">Classic novels, drama included</div>
-    <h1 class="h-section wordmark" style="margin:0 0 18px">Novel<span class="tea">Tea.</span></h1>
-    <p class="lede" style="margin:0 auto 36px">The world's greatest novels, retold in a way you can't stop listening to. Our narrators bring every scandal, romance, and unforgettable twist to life, turning the books you've always meant to read into stories you can't wait to hear.</p>
-
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="support" class="btn btn-primary">Support</a>
-      <a href="privacy" class="btn btn-ghost">Privacy</a>
-      <a href="terms" class="btn btn-ghost">Terms</a>
+      <a href="mailto:support@thenoveltea.com">support@thenoveltea.com</a>
     </div>
-
-    <p style="margin-top:64px;color:var(--ink-mute);font-size:14px">
-      Questions? <a href="mailto:support@thenoveltea.com" style="color:var(--wine);font-weight:600;text-decoration:none">support@thenoveltea.com</a>
-    </p>
-    <p style="margin-top:8px;color:var(--ink-mute);font-size:13px">SIER Technologies Inc. (d/b/a NovelTea)</p>
-  </main>
+    <p>Brief Me summaries are original: our team explains each book's key ideas in our own words. They are not the books themselves, and Brief Me is not affiliated with or endorsed by the authors or publishers.</p>
+    <p>SIER Technologies Inc. (d/b/a Brief Me)</p>
+  </footer>
 </body>
 </html>
